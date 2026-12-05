@@ -1,0 +1,19 @@
+# Dependencies and local pnpm store
+node_modules/
+.pnpm-store/
+
+# Build output and TypeScript cache
+dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Local environment overrides (keep shared examples)
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

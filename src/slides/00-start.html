@@ -1,0 +1,99 @@
+<section>
+  <!-- Inline CSS for 4-kolonners pilar-layout -->
+  <style>
+    .mp-subtitle {
+      font-size: 0.6em !important;
+      color: #888;
+      margin-bottom: 1.2em !important;
+    }
+    .mp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    .mp-pillar {
+      background: rgba(128, 128, 128, 0.1);
+      border-top: 4px solid #2b7de9; /* Tilpass farge til ditt tema */
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .mp-pillar h4 {
+      font-size: 0.55em !important;
+      margin: 0 0 12px 0 !important;
+      line-height: 1.3;
+    }
+    .mp-pillar ul {
+      font-size: 0.42em !important;
+      padding-left: 16px;
+      margin: 0;
+      line-height: 1.45;
+    }
+    .mp-pillar li {
+      margin-bottom: 10px;
+    }
+    .mp-foundation {
+      background: rgba(43, 125, 233, 0.15);
+      border: 1px solid rgba(43, 125, 233, 0.4);
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.48em !important;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+  </style>
+
+  <!-- Tittel og undertittel -->
+  <h3>midPoint: Hovedpilarene i plattformen</h3>
+  <p class="mp-subtitle">Én samlet open source-plattform for IDM og IGA</p>
+
+  <!-- 4 Pilarene (bruker fragment for stegvis visning ved klikk) -->
+  <div class="mp-grid">
+    
+    <div class="mp-pillar fragment fade-up">
+      <h4>1. Livssyklus &amp; Provisjonering</h4>
+      <ul>
+        <li><strong>Joiner–Mover–Leaver:</strong> Automatisk opprettelse, endring og sletting basert på HR.</li>
+        <li><strong>Sanntidssynk:</strong> Konsistente brukerdata på tvers av AD, Entra ID og fagsystemer.</li>
+      </ul>
+    </div>
+
+    <div class="mp-pillar fragment fade-up">
+      <h4>2. Tilgang &amp; Roller (RBAC)</h4>
+      <ul>
+        <li><strong>Rollebasert styring:</strong> Tilganger knyttes til stilling og organisasjon, ikke enkeltpersoner.</li>
+        <li><strong>Selvbetjening:</strong> Forespørsler med automatiserte godkjenningsløp (workflows).</li>
+      </ul>
+    </div>
+
+    <div class="mp-pillar fragment fade-up">
+      <h4>3. Styring &amp; Etterlevelse</h4>
+      <ul>
+        <li><strong>Access Certification:</strong> Periodisk gjennomgang og bekreftelse av tilganger.</li>
+        <li><strong>Audit &amp; Policy:</strong> Håndhever <em>Segregation of Duties</em> og sikrer full sporbarhet.</li>
+      </ul>
+    </div>
+
+    <div class="mp-pillar fragment fade-up">
+      <h4>4. Åpen Arkitektur</h4>
+      <ul>
+        <li><strong>Konnektor-rammeverk:</strong> Åpne grensesnitt mot både skytjenester og lokale systemer.</li>
+        <li><strong>Simulering:</strong> Test endringer trygt før produksjon og bruk <em>role mining</em>.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Grunnmur under alle pilarene -->
+  <div class="mp-foundation fragment fade-in">
+    Felles datamodell &bull; Open Source (ingen brukerlisens) &bull; On-prem, sky eller hybrid
+  </div>
+
+  <!-- Talernoter (vises i Reveal.js Speaker View - trykk 'S') -->
+  <aside class="notes">
+    Hovedpoenget her er at midPoint kombinerer IDM (automatisering av kontoer) og IGA (styring, revisjon og etterlevelse) i én og samme plattform fra bunnen av, i stedet for to separate verktøy.
+  </aside>
+</section>
