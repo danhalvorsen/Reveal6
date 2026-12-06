@@ -1,0 +1,61 @@
+/* Shared styles for the IGA topic pages; existing slides remain unaffected. */
+.reveal .iga-page { text-align: left; }
+.reveal .iga-page h2 { font-size: 1.30em; line-height: 1.12; text-transform: none; margin: 0 0 .35em; }
+.reveal .iga-page .iga-kicker { color: #83baff; font-size: .38em; font-weight: 700; text-transform: uppercase; letter-spacing: .10em; margin: 0 0 1em; }
+.reveal .iga-page .iga-subtitle { font-size: .60em; color: #c4cbd4; margin: 0 0 1.15em; }
+.reveal .iga-page .iga-grid { display: grid; gap: 16px; margin: 0 0 22px; }
+.reveal .iga-page .iga-grid--2, .reveal .iga-page .iga-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reveal .iga-page .iga-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reveal .iga-page .iga-card { box-sizing: border-box; min-width: 0; padding: 19px; background: rgba(150,165,185,.10); border-top: 4px solid #2b7de9; border-radius: 8px; }
+.reveal .iga-page .iga-card--accent { border-top-color: #10b981; }
+.reveal .iga-page .iga-card h4, .reveal .iga-page .iga-flow h4 { font-size: .65em; text-transform: none; line-height: 1.25; margin: 0 0 .5em; }
+.reveal .iga-page .iga-card p, .reveal .iga-page .iga-flow p { font-size: .52em; line-height: 1.45; margin: 0; }
+.reveal .iga-page .iga-card ul { font-size: .52em; line-height: 1.55; margin: 0 0 0 1.05em; }
+.reveal .iga-page .iga-card li + li { margin-top: .38em; }
+.reveal .iga-page .iga-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; list-style: none; margin: 0 0 22px; padding: 0; }
+.reveal .iga-page .iga-flow li { position: relative; box-sizing: border-box; min-width: 0; padding: 18px; border-radius: 8px; background: rgba(150,165,185,.10); border-top: 4px solid #2b7de9; }
+.reveal .iga-page .iga-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 45%; width: 22px; text-align: center; font-size: .48em; color: #83baff; }
+.reveal .iga-page .iga-step { display: block; color: #83baff; font-size: .50em; font-weight: 700; margin-bottom: .6em; }
+.reveal .iga-page .iga-message { font-size: .57em; line-height: 1.4; background: rgba(16,185,129,.10); border-left: 4px solid #10b981; padding: 14px 18px; border-radius: 5px; margin: 0; }
+.reveal .iga-page .iga-navigation { color: #c4cbd4; font-size: .36em; text-align: right; margin: 16px 0 0; }
+.reveal .iga-page .iga-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .48em; line-height: 1.4; margin: 0 0 22px; }
+.reveal .iga-page .iga-table th, .reveal .iga-page .iga-table td { padding: 10px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid rgba(180,190,200,.25); }
+.reveal .iga-page .iga-table thead th { color: #83baff; }
+.reveal .iga-page .iga-table th:first-child { width: 26%; }
+.reveal .iga-page .iga-table tbody th { font-weight: 600; }
+
+/* BEGIN IGA SHARED STYLE */
+.reveal {
+  --iga-heading: #f4f7fb;
+  --iga-text: #e0e6ed;
+  --iga-muted: #b9c5d2;
+  --iga-blue: #83baff;
+  --iga-green: #5ee0b2;
+  --iga-panel: rgba(150, 165, 185, .10);
+  --iga-border: rgba(180, 190, 200, .22);
+}
+.reveal .slides section.iga-page { text-align: left; box-sizing: border-box; padding: 12px 24px; }
+.reveal .iga-page h2 { color: var(--iga-heading); font-size: 1.12em; font-weight: 650; line-height: 1.14; text-transform: none; margin: 0 0 .55em; overflow-wrap: break-word; }
+.reveal .iga-page .iga-kicker { color: var(--iga-blue); font-size: .40em; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; margin: 0 0 .9em; }
+.reveal .iga-page .iga-subtitle { color: var(--iga-muted); font-size: .60em; line-height: 1.4; margin: 0 0 1em; }
+.reveal .iga-page .iga-grid { gap: 18px; margin: 0 0 20px; }
+.reveal .iga-page .iga-card, .reveal .iga-page .iga-flow li { background: var(--iga-panel); border-radius: 10px; padding: 20px; }
+.reveal .iga-page .iga-card h4, .reveal .iga-page .iga-flow h4 { color: var(--iga-heading); font-size: .67em; line-height: 1.25; text-transform: none; margin: 0 0 .55em; }
+.reveal .iga-page .iga-card p, .reveal .iga-page .iga-flow p, .reveal .iga-page .iga-card ul { color: var(--iga-text); font-size: .56em; line-height: 1.45; }
+.reveal .iga-page .iga-card li + li { margin-top: .35em; }
+.reveal .iga-page .iga-card--accent { border-top-color: #10b981; }
+.reveal .iga-page .iga-message { color: var(--iga-text); font-size: .56em; line-height: 1.4; }
+.reveal .iga-page .iga-navigation { color: var(--iga-muted); font-size: .38em; margin-top: 18px; }
+.reveal .iga-page .iga-table { color: var(--iga-text); font-size: .51em; }
+.reveal .iga-page .iga-table thead th { color: var(--iga-blue); }
+.reveal .iga-page .iga-table th, .reveal .iga-page .iga-table td { border-color: var(--iga-border); overflow-wrap: break-word; }
+.reveal .iga-page .iga-domain-list { display: grid; gap: .42em; box-sizing: border-box; width: 100%; list-style: disc; list-style-position: outside; text-align: left; font-size: .70em; color: var(--iga-text); line-height: 1.35; margin: .2em 0 0; padding: .8em 1em .8em 2em; background: var(--iga-panel); border-left: 4px solid #2b7de9; border-radius: 10px; }
+.reveal .iga-page .iga-domain-list li::marker { color: var(--iga-blue); }
+/* Speaker slide: supports the original and the later initials-based layout. */
+.reveal .slides #foredragsholder { text-align: left; box-sizing: border-box; padding: 12px 24px; }
+.reveal .slides #foredragsholder h3 { color: var(--iga-heading); font-size: 1.12em; font-weight: 650; text-transform: none; margin: 0 0 .55em; }
+.reveal .slides #foredragsholder .speaker-profile, .reveal .slides .mp-speaker-container { background: var(--iga-panel); border-left: 4px solid #2b7de9; border-radius: 10px; box-sizing: border-box; padding: 28px; gap: 32px; margin: 24px 0; max-width: none; }
+.reveal .slides #foredragsholder .speaker-name, .reveal .slides .mp-speaker-info h3 { color: var(--iga-heading); font-size: .88em !important; text-transform: none; }
+.reveal .slides #foredragsholder .speaker-role, .reveal .slides .mp-speaker-role { color: var(--iga-blue); font-size: .60em !important; }
+.reveal .slides #foredragsholder .speaker-experience, .reveal .slides .mp-speaker-list { color: var(--iga-text); font-size: .58em !important; line-height: 1.55; }
+/* END IGA SHARED STYLE */

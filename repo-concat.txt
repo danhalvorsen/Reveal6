@@ -1,0 +1,661 @@
+===== REPOSITORY CONTEXT =====
+Included files: 12
+Dependencies, generated output, and lockfiles are excluded.
+
+===== FILE INDEX =====
+.gitignore
+concat.ps1
+index.html
+package.json
+presentation.html
+src/presentation/main.ts
+src/slides/00-foredragsholder.html
+src/slides/01-begrepsavklaring.html
+src/slides/02-Hovedpilarene i plattformen.html
+src/slides/index.ts
+tsconfig.json
+vite.config.js
+===== END FILE INDEX =====
+
+===== BEGIN FILE: .gitignore =====
+# Dependencies and local pnpm store
+node_modules/
+.pnpm-store/
+
+# Build output and TypeScript cache
+dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Local environment overrides (keep shared examples)
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+===== END FILE: .gitignore =====
+
+===== BEGIN FILE: concat.ps1 =====
+[CmdletBinding()]
+param(
+	[string]$OutputPath = 'repo-concat.txt'
+)
+
+$ErrorActionPreference = 'Stop'
+
+# $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$repoRoot = (Get-Location).ProviderPath
+$outputFullPath = if ([System.IO.Path]::IsPathRooted($OutputPath)) {
+	[System.IO.Path]::GetFullPath($OutputPath)
+} else {
+	[System.IO.Path]::GetFullPath((Join-Path $repoRoot $OutputPath))
+}
+
+$excludedDirectories = @(
+	'.git', '.hg', '.svn', '.next', '.nuxt', '.output', '.turbo', '.cache',
+	'.vite', '.pnpm', '.pnpm-store', '.vercel', '.netlify', '.angular',
+	'.svelte-kit', '.serverless', 'node_modules', 'dist', 'dist-ssr', 'build',
+	'coverage', 'vendor', 'bin', 'obj', 'tmp', 'temp', 'playwright-report',
+	'test-results'
+)
+
+$includedExtensions = @(
+	'.astro', '.bat', '.c', '.cc', '.cjs', '.conf', '.config', '.cpp', '.cs',
+	'.css', '.cts', '.dart', '.ex', '.exs', '.go', '.graphql', '.gradle',
+	'.gql', '.h', '.hcl', '.hpp', '.html', '.ini', '.java', '.js', '.jsx',
+	'.json', '.kt', '.kts', '.md', '.mjs', '.mts', '.php', '.properties',
+	'.proto', '.ps1', '.psm1', '.py', '.rb', '.rs', '.scss', '.sh', '.sql',
+	'.swift', '.svelte', '.tf', '.tfvars', '.toml', '.ts', '.tsx', '.txt',
+	'.vue', '.xml', '.yaml', '.yml'
+)
+
+$includedFileNames = @(
+	'.dockerignore', '.editorconfig', '.gitattributes', '.gitignore', '.npmrc',
+	'.nvmrc', '.prettierignore', '.env.example', '.env.sample', '.babelrc',
+	'.eslintrc', '.prettierrc', '.stylelintrc', '.postcssrc', 'Dockerfile',
+	'GNUmakefile', 'Makefile', 'CMakeLists.txt', 'Justfile', 'LICENSE',
+	'NOTICE', 'Procfile', 'Brewfile', 'Gemfile', 'Rakefile', 'Vagrantfile'
+)
+
+$excludedFileNames = @(
+	'pnpm-lock.yaml', 'package-lock.json', 'yarn.lock', 'bun.lock', 'bun.lockb'
+)
+
+$directories = New-Object 'System.Collections.Generic.Stack[string]'
+$directories.Push($repoRoot)
+$files = New-Object 'System.Collections.Generic.List[System.IO.FileInfo]'
+
+while ($directories.Count -gt 0) {
+	$currentDirectory = $directories.Pop()
+
+	foreach ($entry in Get-ChildItem -LiteralPath $currentDirectory -Force) {
+		if ($entry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+			continue
+		}
+
+		if ($entry.PSIsContainer) {
+			if ($excludedDirectories -notcontains $entry.Name) {
+				$directories.Push($entry.FullName)
+			}
+			continue
+		}
+
+		$isIncluded = ($includedExtensions -contains $entry.Extension) -or
+			($includedFileNames -contains $entry.Name)
+
+		if ($isIncluded -and $excludedFileNames -notcontains $entry.Name -and
+			$entry.FullName -ne $outputFullPath) {
+			$files.Add($entry)
+		}
+	}
+}
+
+$outputDirectory = Split-Path -Parent $outputFullPath
+if ($outputDirectory) {
+	New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
+}
+
+$encoding = [System.Text.UTF8Encoding]::new($false)
+$writer = [System.IO.StreamWriter]::new($outputFullPath, $false, $encoding)
+$rootPrefix = $repoRoot.TrimEnd('\') + '\'
+$orderedFiles = @($files | Sort-Object FullName)
+
+try {
+	$writer.WriteLine('===== REPOSITORY CONTEXT =====')
+	$writer.WriteLine("Included files: $($orderedFiles.Count)")
+	$writer.WriteLine('Dependencies, generated output, and lockfiles are excluded.')
+	$writer.WriteLine()
+	$writer.WriteLine('===== FILE INDEX =====')
+
+	foreach ($file in $orderedFiles) {
+		$relativePath = $file.FullName.Substring($rootPrefix.Length).Replace('\', '/')
+		$writer.WriteLine($relativePath)
+	}
+
+	$writer.WriteLine('===== END FILE INDEX =====')
+	$writer.WriteLine()
+
+	foreach ($file in $orderedFiles) {
+		$relativePath = $file.FullName.Substring($rootPrefix.Length).Replace('\', '/')
+		$writer.WriteLine("===== BEGIN FILE: $relativePath =====")
+		$writer.WriteLine([System.IO.File]::ReadAllText($file.FullName))
+		$writer.WriteLine("===== END FILE: $relativePath =====")
+		$writer.WriteLine()
+	}
+} finally {
+	$writer.Dispose()
+}
+
+Write-Output ("Wrote {0} files to {1}" -f $files.Count, $outputFullPath)
+
+===== END FILE: concat.ps1 =====
+
+===== BEGIN FILE: index.html =====
+<section>
+  <style>
+    .mp-speaker-container {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 36px;
+      align-items: center;
+      text-align: left;
+      background: rgba(128, 128, 128, 0.08);
+      border-radius: 10px;
+      padding: 32px;
+      border-left: 5px solid #2b7de9;
+      margin-top: 20px;
+    }
+    .mp-speaker-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mp-speaker-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2b7de9;
+      background: rgba(43, 125, 233, 0.15);
+      margin: 0 !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    .mp-speaker-info h3 {
+      font-size: 0.85em !important;
+      margin: 0 0 6px 0 !important;
+    }
+    .mp-speaker-role {
+      font-size: 0.52em !important;
+      color: #2b7de9;
+      font-weight: bold;
+      margin: 0 0 18px 0 !important;
+    }
+    .mp-speaker-list {
+      font-size: 0.46em !important;
+      line-height: 1.5;
+      padding-left: 18px;
+      margin: 0 0 20px 0 !important;
+    }
+    .mp-speaker-list li {
+      margin-bottom: 8px;
+    }
+    .mp-speaker-contact {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.38em !important;
+    }
+    .mp-speaker-badge {
+      background: rgba(128, 128, 128, 0.15);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+
+  <div class="mp-speaker-container">
+    
+    <!-- Venstre kolonne: Profilbilde -->
+    <div class="mp-speaker-photo-wrap">
+      <!-- Bytt ut src med stien til ditt eget bilde, f.eks. src="assets/profil.jpg" -->
+      <img 
+        class="mp-speaker-photo" 
+        src="https://placeholder.com" 
+        alt="Bilde av foredragsholder"
+      />
+    </div>
+
+    <!-- Høyre kolonne: Tekst og nøkkelpunkter -->
+    <div class="mp-speaker-info">
+      <h3>Dan [Etternavn]</h3>
+      <p class="mp-speaker-role">[Stillingstittel] &bull; [Bedrift / Organisasjon]</p>
+      
+      <ul class="mp-speaker-list">
+        <li><strong>Fokusområde:</strong> Identitets- og tilgangsstyring (IAM/IGA) og automatisering.</li>
+        <li><strong>Erfaring:</strong> [X] års erfaring med systemintegrasjon, sikkerhet og open source.</li>
+        <li><strong>Rolle i dag:</strong> [F.eks. Arkitekt / Teknisk rådgiver på midPoint-plattformen].</li>
+      </ul>
+
+      <div class="mp-speaker-contact">
+        <span class="mp-speaker-badge">&#9993; dan@eksempel.no</span>
+        <span class="mp-speaker-badge">&#128187; https://github.com</span>
+        <span class="mp-speaker-badge">&#128101; https://linkedin.com</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Talernoter -->
+  <aside class="notes">
+    Kort intro om meg selv og hvorfor jeg jobber med midPoint, før vi hopper rett over i en rask begrepsavklaring og ser på selve plattformen.
+  </aside>
+</section>
+
+===== END FILE: index.html =====
+
+===== BEGIN FILE: package.json =====
+{
+  "name": "Reveal6",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "build": "pnpm typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "dependencies": {
+    "reveal.js": "^6.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
+
+===== END FILE: package.json =====
+
+===== BEGIN FILE: presentation.html =====
+<!doctype html>
+<html lang="nb">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Presentasjon</title></head>
+<body>
+  <div class="reveal" id="presentation"><div class="slides"></div></div>
+  <script type="module" src="/src/presentation/main.ts"></script>
+</body>
+</html>
+
+===== END FILE: presentation.html =====
+
+===== BEGIN FILE: src/presentation/main.ts =====
+import Reveal from 'reveal.js';
+import 'reveal.js/reveal.css';
+import 'reveal.js/theme/black.css';
+import { slides } from '../slides';
+
+async function start(): Promise<void> {
+  const root = document.getElementById('presentation');
+  const container = root?.querySelector<HTMLElement>('.slides');
+  if (!root || !container) throw new Error('Presentasjonens rot-element mangler.');
+  container.innerHTML = slides.join('');
+  const deck = new Reveal(root, { hash: true, slideNumber: true });
+  await deck.initialize();
+  if (import.meta.hot) import.meta.hot.dispose(() => deck.destroy());
+}
+
+start().catch((error: unknown) => {
+  console.error(error);
+  const message = document.createElement('p');
+  message.setAttribute('role', 'alert');
+  message.textContent = 'Kunne ikke starte presentasjonen.';
+  document.body.replaceChildren(message);
+});
+
+===== END FILE: src/presentation/main.ts =====
+
+===== BEGIN FILE: src/slides/00-foredragsholder.html =====
+<section>
+  <style>
+    .mp-speaker-container {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 36px;
+      align-items: center;
+      text-align: left;
+      background: rgba(128, 128, 128, 0.08);
+      border-radius: 10px;
+      padding: 32px;
+      border-left: 5px solid #2b7de9;
+      margin-top: 20px;
+    }
+    .mp-speaker-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mp-speaker-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2b7de9;
+      background: rgba(43, 125, 233, 0.15);
+      margin: 0 !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    .mp-speaker-info h3 {
+      font-size: 0.85em !important;
+      margin: 0 0 6px 0 !important;
+    }
+    .mp-speaker-role {
+      font-size: 0.52em !important;
+      color: #2b7de9;
+      font-weight: bold;
+      margin: 0 0 18px 0 !important;
+    }
+    .mp-speaker-list {
+      font-size: 0.46em !important;
+      line-height: 1.5;
+      padding-left: 18px;
+      margin: 0 0 20px 0 !important;
+    }
+    .mp-speaker-list li {
+      margin-bottom: 8px;
+    }
+    .mp-speaker-contact {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.38em !important;
+    }
+    .mp-speaker-badge {
+      background: rgba(128, 128, 128, 0.15);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+
+  <div class="mp-speaker-container">
+    
+    <!-- Venstre kolonne: Profilbilde -->
+    <div class="mp-speaker-photo-wrap">
+      <!-- Bytt ut src med stien til ditt eget bilde, f.eks. src="assets/profil.jpg" -->
+      <img 
+        class="mp-speaker-photo" 
+        src="https://placeholder.com" 
+        alt="Bilde av foredragsholder"
+      />
+    </div>
+
+    <!-- Høyre kolonne: Tekst og nøkkelpunkter -->
+    <div class="mp-speaker-info">
+      <h3>Dan [Etternavn]</h3>
+      <p class="mp-speaker-role">[Stillingstittel] &bull; [Bedrift / Organisasjon]</p>
+      
+      <ul class="mp-speaker-list">
+        <li><strong>Fokusområde:</strong> Identitets- og tilgangsstyring (IAM/IGA) og automatisering.</li>
+        <li><strong>Erfaring:</strong> [X] års erfaring med systemintegrasjon, sikkerhet og open source.</li>
+        <li><strong>Rolle i dag:</strong> [F.eks. Arkitekt / Teknisk rådgiver på midPoint-plattformen].</li>
+      </ul>
+
+      <div class="mp-speaker-contact">
+        <span class="mp-speaker-badge">&#9993; dan@eksempel.no</span>
+        <span class="mp-speaker-badge">&#128187; https://github.com</span>
+        <span class="mp-speaker-badge">&#128101; https://linkedin.com</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Talernoter -->
+  <aside class="notes">
+    Kort intro om meg selv og hvorfor jeg jobber med midPoint, før vi hopper rett over i en rask begrepsavklaring og ser på selve plattformen.
+  </aside>
+</section>
+
+===== END FILE: src/slides/00-foredragsholder.html =====
+
+===== BEGIN FILE: src/slides/01-begrepsavklaring.html =====
+<section>
+  <style>
+    .mp-concept-sub {
+      font-size: 0.6em !important;
+      color: #888;
+      margin-bottom: 1.4em !important;
+    }
+    .mp-concept-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    .mp-concept-box {
+      background: rgba(128, 128, 128, 0.1);
+      border-left: 5px solid #2b7de9;
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .mp-concept-box.iga {
+      border-left-color: #10b981; /* Grønn aksent for å skille styring fra drift */
+    }
+    .mp-concept-box h4 {
+      font-size: 0.6em !important;
+      margin: 0 0 6px 0 !important;
+    }
+    .mp-concept-full {
+      font-size: 0.42em !important;
+      color: #888;
+      font-style: italic;
+      margin-bottom: 12px !important;
+      display: block;
+    }
+    .mp-concept-box p {
+      font-size: 0.46em !important;
+      line-height: 1.45;
+      margin: 0 0 10px 0 !important;
+    }
+    .mp-concept-tag {
+      display: inline-block;
+      font-size: 0.38em !important;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(43, 125, 233, 0.15);
+    }
+    .mp-concept-box.iga .mp-concept-tag {
+      background: rgba(16, 185, 129, 0.15);
+    }
+    .mp-umbrella {
+      background: rgba(128, 128, 128, 0.08);
+      border: 1px dashed rgba(128, 128, 128, 0.4);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.46em !important;
+    }
+  </style>
+
+  <h3>Kort begrepsavklaring</h3>
+  <p class="mp-concept-sub">Hva mener vi når vi snakker om IDM og IGA?</p>
+
+  <!-- To hovedbokser side om side -->
+  <div class="mp-concept-row">
+    
+    <div class="mp-concept-box fragment fade-right">
+      <h4>IDM &ndash; Motoren</h4>
+      <span class="mp-concept-full">Identity Management (Identitetsadministrasjon)</span>
+      <p>Den tekniske automatiseringen som oppretter, endrer og sletter brukerkontoer og rettigheter på tvers av systemer gjennom hele arbeidsforholdet.</p>
+      <span class="mp-concept-tag">Fokus: Drift &amp; Automatisering</span>
+    </div>
+
+    <div class="mp-concept-box iga fragment fade-left">
+      <h4>IGA &ndash; Kontrollen</h4>
+      <span class="mp-concept-full">Identity Governance &amp; Administration</span>
+      <p>Styringslaget på toppen som sikrer at riktige personer har riktig tilgang gjennom godkjenningsløp, tilgangsgjennomgang og regelverk.</p>
+      <span class="mp-concept-tag">Fokus: Sikkerhet &amp; Etterlevelse (Compliance)</span>
+    </div>
+
+  </div>
+
+  <!-- Paraplybegrepet IAM nederst -->
+  <div class="mp-umbrella fragment fade-up">
+    <strong>IAM (Identity and Access Management):</strong> Paraplybegrepet som dekker både IDM, IGA og innlogging/autentisering (SSO, MFA). <br>
+    <em>midPoint dekker hele IDM- og IGA-området i én samlet plattform.</em>
+  </div>
+
+  <!-- Talernoter -->
+  <aside class="notes">
+    En enkel huskeregel for publikum: IDM er selve motoren som gjør jobben i bakgrunnen når folk begynner, bytter jobb eller slutter. IGA er rattet og bremsene – altså kontrollen, godkjenningene og revisjonen som sikrer at vi følger regelverket. midPoint leverer begge deler i samme system.
+  </aside>
+</section>
+
+===== END FILE: src/slides/01-begrepsavklaring.html =====
+
+===== BEGIN FILE: src/slides/02-Hovedpilarene i plattformen.html =====
+<section>
+  <!-- Inline CSS for 4-kolonners pilar-layout -->
+  <style>
+    .mp-subtitle {
+      font-size: 0.6em !important;
+      color: #888;
+      margin-bottom: 1.2em !important;
+    }
+    .mp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    .mp-pillar {
+      background: rgba(128, 128, 128, 0.1);
+      border-top: 4px solid #2b7de9; /* Tilpass farge til ditt tema */
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .mp-pillar h4 {
+      font-size: 0.55em !important;
+      margin: 0 0 12px 0 !important;
+      line-height: 1.3;
+    }
+    .mp-pillar ul {
+      font-size: 0.42em !important;
+      padding-left: 16px;
+      margin: 0;
+      line-height: 1.45;
+    }
+    .mp-pillar li {
+      margin-bottom: 10px;
+    }
+    .mp-foundation {
+      background: rgba(43, 125, 233, 0.15);
+      border: 1px solid rgba(43, 125, 233, 0.4);
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.48em !important;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+  </style>
+
+  <!-- Tittel og undertittel -->
+  <h3>midPoint: Hovedpilarene i plattformen</h3>
+  <p class="mp-subtitle">Én samlet open source-plattform for IDM og IGA</p>
+
+  <!-- 4 Pilarene (bruker fragment for stegvis visning ved klikk) -->
+  <div class="mp-grid">
+    
+    <div class="mp-pillar fragment fade-up">
+      <h4>1. Livssyklus &amp; Provisjonering</h4>
+      <ul>
+        <li><strong>Joiner–Mover–Leaver:</strong> Automatisk opprettelse, endring og sletting basert på HR.</li>
+        <li><strong>Sanntidssynk:</strong> Konsistente brukerdata på tvers av AD, Entra ID og fagsystemer.</li>
+      </ul>
+    </div>
+
+    <div class="mp-pillar fragment fade-up">
+      <h4>2. Tilgang &amp; Roller (RBAC)</h4>
+      <ul>
+        <li><strong>Rollebasert styring:</strong> Tilganger knyttes til stilling og organisasjon, ikke enkeltpersoner.</li>
+        <li><strong>Selvbetjening:</strong> Forespørsler med automatiserte godkjenningsløp (workflows).</li>
+      </ul>
+    </div>
+
+    <div class="mp-pillar fragment fade-up">
+      <h4>3. Styring &amp; Etterlevelse</h4>
+      <ul>
+        <li><strong>Access Certification:</strong> Periodisk gjennomgang og bekreftelse av tilganger.</li>
+        <li><strong>Audit &amp; Policy:</strong> Håndhever <em>Segregation of Duties</em> og sikrer full sporbarhet.</li>
+      </ul>
+    </div>
+
+    <div class="mp-pillar fragment fade-up">
+      <h4>4. Åpen Arkitektur</h4>
+      <ul>
+        <li><strong>Konnektor-rammeverk:</strong> Åpne grensesnitt mot både skytjenester og lokale systemer.</li>
+        <li><strong>Simulering:</strong> Test endringer trygt før produksjon og bruk <em>role mining</em>.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Grunnmur under alle pilarene -->
+  <div class="mp-foundation fragment fade-in">
+    Felles datamodell &bull; Open Source (ingen brukerlisens) &bull; On-prem, sky eller hybrid
+  </div>
+
+  <!-- Talernoter (vises i Reveal.js Speaker View - trykk 'S') -->
+  <aside class="notes">
+    Hovedpoenget her er at midPoint kombinerer IDM (automatisering av kontoer) og IGA (styring, revisjon og etterlevelse) i én og samme plattform fra bunnen av, i stedet for to separate verktøy.
+  </aside>
+</section>
+
+===== END FILE: src/slides/02-Hovedpilarene i plattformen.html =====
+
+===== BEGIN FILE: src/slides/index.ts =====
+
+import foredragsholder from "./00-foredragsholder.html?raw";
+import hovedpilarer from "./01-hovedpilarer.html?raw";
+import begrepsavklaring from "./02-begrepsavklaring.html?raw";
+
+
+// Rekkefølgen på lysbildene styres her.
+export const slides = [
+  foredragsholder,
+  begrepsavklaring,
+  hovedpilarer,
+];
+===== END FILE: src/slides/index.ts =====
+
+===== BEGIN FILE: tsconfig.json =====
+{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","lib":["ES2022","DOM","DOM.Iterable"],"types":["vite/client"],"rootDir":"src","outDir":"dist","noEmit":true,"strict":true,"noUncheckedIndexedAccess":true,"exactOptionalPropertyTypes":true,"noUncheckedSideEffectImports":true,"verbatimModuleSyntax":true,"isolatedModules":true,"skipLibCheck":false},"include":["src"]}
+
+===== END FILE: tsconfig.json =====
+
+===== BEGIN FILE: vite.config.js =====
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      input: { index: 'index.html', presentation: 'presentation.html' },
+    },
+  },
+});
+
+===== END FILE: vite.config.js =====
+

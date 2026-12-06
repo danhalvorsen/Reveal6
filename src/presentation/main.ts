@@ -7,7 +7,7 @@ async function start(): Promise<void> {
   const root = document.getElementById('presentation');
   const container = root?.querySelector<HTMLElement>('.slides');
   if (!root || !container) throw new Error('Presentasjonens rot-element mangler.');
-  container.innerHTML = slides;
+  container.innerHTML = slides.join('');
   const deck = new Reveal(root, { hash: true, slideNumber: true });
   await deck.initialize();
   if (import.meta.hot) import.meta.hot.dispose(() => deck.destroy());

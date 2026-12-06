@@ -1,5 +1,99 @@
-<!doctype html>
-<html lang="nb">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reveal 6</title></head>
-<body><h1>Reveal 6 med TypeScript</h1><a href="/presentation.html">Åpne presentasjonen</a></body>
-</html>
+<section>
+  <style>
+    .mp-speaker-container {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 36px;
+      align-items: center;
+      text-align: left;
+      background: rgba(128, 128, 128, 0.08);
+      border-radius: 10px;
+      padding: 32px;
+      border-left: 5px solid #2b7de9;
+      margin-top: 20px;
+    }
+    .mp-speaker-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mp-speaker-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2b7de9;
+      background: rgba(43, 125, 233, 0.15);
+      margin: 0 !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    .mp-speaker-info h3 {
+      font-size: 0.85em !important;
+      margin: 0 0 6px 0 !important;
+    }
+    .mp-speaker-role {
+      font-size: 0.52em !important;
+      color: #2b7de9;
+      font-weight: bold;
+      margin: 0 0 18px 0 !important;
+    }
+    .mp-speaker-list {
+      font-size: 0.46em !important;
+      line-height: 1.5;
+      padding-left: 18px;
+      margin: 0 0 20px 0 !important;
+    }
+    .mp-speaker-list li {
+      margin-bottom: 8px;
+    }
+    .mp-speaker-contact {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.38em !important;
+    }
+    .mp-speaker-badge {
+      background: rgba(128, 128, 128, 0.15);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+
+  <div class="mp-speaker-container">
+    
+    <!-- Venstre kolonne: Profilbilde -->
+    <div class="mp-speaker-photo-wrap">
+      <!-- Bytt ut src med stien til ditt eget bilde, f.eks. src="assets/profil.jpg" -->
+      <img 
+        class="mp-speaker-photo" 
+        src="https://placeholder.com" 
+        alt="Bilde av foredragsholder"
+      />
+    </div>
+
+    <!-- Høyre kolonne: Tekst og nøkkelpunkter -->
+    <div class="mp-speaker-info">
+      <h3>Dan [Etternavn]</h3>
+      <p class="mp-speaker-role">[Stillingstittel] &bull; [Bedrift / Organisasjon]</p>
+      
+      <ul class="mp-speaker-list">
+        <li><strong>Fokusområde:</strong> Identitets- og tilgangsstyring (IAM/IGA) og automatisering.</li>
+        <li><strong>Erfaring:</strong> [X] års erfaring med systemintegrasjon, sikkerhet og open source.</li>
+        <li><strong>Rolle i dag:</strong> [F.eks. Arkitekt / Teknisk rådgiver på midPoint-plattformen].</li>
+      </ul>
+
+      <div class="mp-speaker-contact">
+        <span class="mp-speaker-badge">&#9993; dan@eksempel.no</span>
+        <span class="mp-speaker-badge">&#128187; https://github.com</span>
+        <span class="mp-speaker-badge">&#128101; https://linkedin.com</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Talernoter -->
+  <aside class="notes">
+    Kort intro om meg selv og hvorfor jeg jobber med midPoint, før vi hopper rett over i en rask begrepsavklaring og ser på selve plattformen.
+  </aside>
+</section>

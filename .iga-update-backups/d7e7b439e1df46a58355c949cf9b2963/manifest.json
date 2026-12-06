@@ -1,0 +1,58 @@
+[
+  {
+    "Name": "03-fra-iam-til-iga.html",
+    "Exists": true
+  },
+  {
+    "Name": "04-dagens-utfordringer.html",
+    "Exists": false
+  },
+  {
+    "Name": "01-begrepsavklaring.html",
+    "Exists": true
+  },
+  {
+    "Name": "05-hva-er-iga.html",
+    "Exists": false
+  },
+  {
+    "Name": "06-den-ansattes-livssyklus.html",
+    "Exists": false
+  },
+  {
+    "Name": "07-fra-manuell-til-automatisert.html",
+    "Exists": false
+  },
+  {
+    "Name": "08-roller-og-tilganger.html",
+    "Exists": false
+  },
+  {
+    "Name": "09-selvbetjening.html",
+    "Exists": false
+  },
+  {
+    "Name": "10-governance.html",
+    "Exists": false
+  },
+  {
+    "Name": "02-Hovedpilarene i plattformen.html",
+    "Exists": true
+  },
+  {
+    "Name": "11-gevinster.html",
+    "Exists": false
+  },
+  {
+    "Name": "12-veien-videre.html",
+    "Exists": false
+  },
+  {
+    "Name": "iga-presentation.css",
+    "Exists": false
+  },
+  {
+    "Name": "index.ts",
+    "Exists": true
+  }
+]

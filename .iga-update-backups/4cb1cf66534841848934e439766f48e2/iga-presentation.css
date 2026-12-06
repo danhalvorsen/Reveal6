@@ -1,0 +1,25 @@
+/* Shared styles for the IGA topic pages; existing slides remain unaffected. */
+.reveal .iga-page { text-align: left; }
+.reveal .iga-page h2 { font-size: 1.30em; line-height: 1.12; text-transform: none; margin: 0 0 .35em; }
+.reveal .iga-page .iga-kicker { color: #83baff; font-size: .38em; font-weight: 700; text-transform: uppercase; letter-spacing: .10em; margin: 0 0 1em; }
+.reveal .iga-page .iga-subtitle { font-size: .60em; color: #c4cbd4; margin: 0 0 1.15em; }
+.reveal .iga-page .iga-grid { display: grid; gap: 16px; margin: 0 0 22px; }
+.reveal .iga-page .iga-grid--2, .reveal .iga-page .iga-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reveal .iga-page .iga-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reveal .iga-page .iga-card { box-sizing: border-box; min-width: 0; padding: 19px; background: rgba(150,165,185,.10); border-top: 4px solid #2b7de9; border-radius: 8px; }
+.reveal .iga-page .iga-card--accent { border-top-color: #10b981; }
+.reveal .iga-page .iga-card h4, .reveal .iga-page .iga-flow h4 { font-size: .65em; text-transform: none; line-height: 1.25; margin: 0 0 .5em; }
+.reveal .iga-page .iga-card p, .reveal .iga-page .iga-flow p { font-size: .52em; line-height: 1.45; margin: 0; }
+.reveal .iga-page .iga-card ul { font-size: .52em; line-height: 1.55; margin: 0 0 0 1.05em; }
+.reveal .iga-page .iga-card li + li { margin-top: .38em; }
+.reveal .iga-page .iga-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; list-style: none; margin: 0 0 22px; padding: 0; }
+.reveal .iga-page .iga-flow li { position: relative; box-sizing: border-box; min-width: 0; padding: 18px; border-radius: 8px; background: rgba(150,165,185,.10); border-top: 4px solid #2b7de9; }
+.reveal .iga-page .iga-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 45%; width: 22px; text-align: center; font-size: .48em; color: #83baff; }
+.reveal .iga-page .iga-step { display: block; color: #83baff; font-size: .50em; font-weight: 700; margin-bottom: .6em; }
+.reveal .iga-page .iga-message { font-size: .57em; line-height: 1.4; background: rgba(16,185,129,.10); border-left: 4px solid #10b981; padding: 14px 18px; border-radius: 5px; margin: 0; }
+.reveal .iga-page .iga-navigation { color: #c4cbd4; font-size: .36em; text-align: right; margin: 16px 0 0; }
+.reveal .iga-page .iga-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .48em; line-height: 1.4; margin: 0 0 22px; }
+.reveal .iga-page .iga-table th, .reveal .iga-page .iga-table td { padding: 10px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid rgba(180,190,200,.25); }
+.reveal .iga-page .iga-table thead th { color: #83baff; }
+.reveal .iga-page .iga-table th:first-child { width: 26%; }
+.reveal .iga-page .iga-table tbody th { font-weight: 600; }

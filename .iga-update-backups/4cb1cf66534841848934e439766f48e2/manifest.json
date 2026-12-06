@@ -1,0 +1,46 @@
+[
+  {
+    "Name": "05-hva-er-iga.html",
+    "Exists": true
+  },
+  {
+    "Name": "05-01-identitetslivssyklus.html",
+    "Exists": false
+  },
+  {
+    "Name": "05-02-provisjonering.html",
+    "Exists": false
+  },
+  {
+    "Name": "05-03-tilgangsforesporsler.html",
+    "Exists": false
+  },
+  {
+    "Name": "05-04-rolle-policy.html",
+    "Exists": false
+  },
+  {
+    "Name": "05-05-governance.html",
+    "Exists": false
+  },
+  {
+    "Name": "05-06-kjerneobjekter.html",
+    "Exists": false
+  },
+  {
+    "Name": "05-07-domenerelasjoner.html",
+    "Exists": false
+  },
+  {
+    "Name": "05-08-forvaltningsprinsipper.html",
+    "Exists": false
+  },
+  {
+    "Name": "index.ts",
+    "Exists": true
+  },
+  {
+    "Name": "iga-presentation.css",
+    "Exists": true
+  }
+]

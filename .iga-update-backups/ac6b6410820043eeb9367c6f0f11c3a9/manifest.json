@@ -1,0 +1,70 @@
+[
+  {
+    "RelativePath": "src/slides/05-hva-er-iga.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/05-01-identitetslivssyklus.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/05-02-provisjonering.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/05-03-tilgangsforesporsler.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/05-04-rolle-policy.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/05-05-governance.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/05-06-kjerneobjekter.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/05-07-domenerelasjoner.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/05-08-forvaltningsprinsipper.html",
+    "Exists": true
+  },
+  {
+    "RelativePath": "src/slides/iga-presentation.css",
+    "Exists": true
+  },
+  {
+    "RelativePath": "public/assets/iga/iga-core-entities.webp",
+    "Exists": false
+  },
+  {
+    "RelativePath": "public/assets/iga/iga-identity-lifecycle.webp",
+    "Exists": false
+  },
+  {
+    "RelativePath": "public/assets/iga/iga-provisioning.webp",
+    "Exists": false
+  },
+  {
+    "RelativePath": "public/assets/iga/iga-access-request.webp",
+    "Exists": false
+  },
+  {
+    "RelativePath": "public/assets/iga/iga-role-policy.webp",
+    "Exists": false
+  },
+  {
+    "RelativePath": "public/assets/iga/iga-governance.webp",
+    "Exists": false
+  },
+  {
+    "RelativePath": "public/assets/iga/iga-domain-relationships.webp",
+    "Exists": false
+  }
+]
